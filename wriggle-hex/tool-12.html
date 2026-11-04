@@ -316,8 +316,8 @@
     // Default Preset Levels (Includes BobH 2011 as Level 4)
     const PRESET_LEVELS = [
       {
-        "id": "B1",
-        "name": "Wriggle",
+        "id": "01",
+        "name": "01: Wriggle",
         "radius": 2,
         "walls": [
           { "q": -1, "r": -1 }, { "q": 0, "r": -1 }, { "q": 1, "r": -1 }, { "q": -1, "r": 1 }, { "q": 0, "r": 1 }, { "q": 1, "r": 1 }, { "q": 2, "r": 0 }, { "q": -2, "r": 0 }
@@ -330,8 +330,8 @@
         ]
       },
       {
-        "id": "B2",
-        "name": "Shuffle",
+        "id": "02",
+        "name": "02: Shuffle",
         "radius": 2,
         "walls": [
           { "q": -2, "r": 2 }, { "q": -2, "r": 0 }, { "q": 0, "r": -1 }, { "q": 1, "r": -2 },
@@ -345,7 +345,7 @@
         ]
       },
       {
-        "id": "B3",
+        "id": "Spare",
         "name": "Dot-to-dot",
         "radius": 2,
         "walls": [
@@ -360,8 +360,8 @@
         ]
       },
       {
-        "id": "B3a",
-        "name": "Dot-to-dot V2",
+        "id": "03",
+        "name": "03: Dot-to-dot V2",
         "radius": 2,
         "walls": [
           { "q": -2, "r": 2 }, { "q": -2, "r": 0 }, { "q": 0, "r": -1 }, { "q": 1, "r": -2 }, { "q": 2, "r": -1 }, { "q": -1, "r": 1 }, { "q": 0, "r": 2 }, { "q": 1, "r": 0 }
@@ -375,7 +375,7 @@
         ]
       },
       {
-        "id": "B4",
+        "id": "Spare",
         "name": "Duet 1*",
         "radius": 2,
         "walls": [
@@ -391,8 +391,8 @@
         ]
       },
       {
-        "id": "B6",
-        "name": "Duet V2 2*",
+        "id": "04",
+        "name": "04: Duet V2 2*",
         "radius": 2,
         "walls": [
           { "q": 0, "r": -1 }, { "q": 1, "r": 0 }, { "q": 0, "r": 2 }, { "q": -1, "r": 1 }, { "q": -2, "r": 0 }, { "q": 2, "r": -2 }, { "q": -2, "r": 2 }
@@ -407,8 +407,8 @@
         ]
       },
       {
-        "id": "B5",
-        "name": "Duet V3 3*",
+        "id": "08",
+        "name": "08: Duet V3 3*",
         "radius": 2,
         "walls": [
           { "q": 0, "r": 1 }, { "q": 1, "r": 1 }, { "q": -2, "r": 2 }, { "q": 2, "r": -2 }, { "q": 1, "r": -2 }, { "q": 0, "r": -2 }
@@ -422,8 +422,26 @@
         ]
       },
       {
-        "id": "B7",
-        "name": "Congestion (123/21) 2*",
+        "id": "spare",
+        "name": "Cartwheel",
+        "radius": 2,
+        "walls": [
+          { "q": -2, "r": 0 }, { "q": 2, "r": 0 }
+        ],
+        "goals": [
+          { "q": 1, "r": -1, "colorKey": "blue", "endType": "any" },
+          { "q": -2, "r": 1, "colorKey": "blue", "endType": "any" },
+          { "q": 1, "r": 1, "colorKey": "blue", "endType": "any" },
+          { "q": 0, "r": -1, "colorKey": "blue", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1791907070816", "colorKey": "blue", "body": [{ "q": -1, "r": -1 }, { "q": 0, "r": -2 }, { "q": 1, "r": -2 }, { "q": 2, "r": -2 }, { "q": 2, "r": -1 }] },
+          { "id": "w_1791907073167", "colorKey": "blue", "body": [{ "q": 0, "r": -1 }, { "q": -1, "r": 0 }, { "q": -1, "r": 1 }, { "q": 0, "r": 1 }, { "q": 1, "r": 0 }, { "q": 1, "r": -1 }] }
+        ]
+      },
+      {
+        "id": "05",
+        "name": "05: Congestion (123/21) 2*",
         "radius": 2,
         "walls": [
           { "q": 1, "r": -2 }, { "q": 0, "r": -1 }, { "q": 2, "r": -1 }, { "q": 2, "r": 0 }, { "q": 0, "r": 1 }, { "q": 0, "r": 2 }, { "q": -1, "r": 1 }, { "q": -2, "r": 0 }
@@ -438,7 +456,7 @@
         ]
       },
       {
-        "id": "I1",
+        "id": "spare",
         "name": "Loopy (44/16) 1*",
         "radius": 2,
         "walls": [
@@ -453,8 +471,8 @@
         ]
       },
       {
-        "id": "I2",
-        "name": "Two-by-two (4.6K/28) 2*",
+        "id": "06",
+        "name": "06: Two-by-four (4.6K/28) 2*",
         "radius": 2,
         "walls": [
           { "q": 0, "r": -1 }, { "q": -2, "r": 1 }, { "q": 0, "r": 1 }, { "q": 2, "r": -1 }, { "q": 1, "r": -2 }, { "q": -1, "r": 2 }
@@ -473,8 +491,8 @@
         ]
       },
       {
-        "id": "I3",
-        "name": "Rotary (755/18) 2*",
+        "id": "09",
+        "name": "09: Rotary (755/18) 2*",
         "radius": 2,
         "walls": [
           { "q": 0, "r": -1 }, { "q": -1, "r": 1 }, { "q": 1, "r": 0 }
@@ -491,8 +509,8 @@
         ]
       },
       {
-        "id": "I4",
-        "name": "Rabbit-hole (477/17) 3*",
+        "id": "07",
+        "name": "07: Rabbit-hole (477/17) 3*",
         "radius": 2,
         "walls": [
           { "q": -1, "r": 0 }, { "q": 1, "r": 0 }, { "q": -2, "r": 1 }, { "q": 2, "r": 0 }, { "q": 0, "r": 1 }, { "q": -2, "r": 2 }
@@ -507,8 +525,42 @@
         ]
       },
       {
-        "id": "A1",
-        "name": "Mismatch (1K/20) 3*",
+        "id": "11",
+        "name": "11: BobH 2W/1G (332/34) 3*",
+        "radius": 2,
+        "walls": [
+          { "q": -2, "r": 2 }
+        ],
+        "goals": [
+          { "q": 0, "r": 2, "colorKey": "blue", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1793355605165", "colorKey": "red", "body": [{ "q": 0, "r": -1 }, { "q": 1, "r": -2 }, { "q": 2, "r": -2 }, { "q": 2, "r": -1 }, { "q": 1, "r": 0 }, { "q": 1, "r": 1 }, { "q": 0, "r": 2 }, { "q": -1, "r": 2 }] },
+          { "id": "w_1793355743376", "colorKey": "blue", "body": [{ "q": 0, "r": 1 }, { "q": 0, "r": 0 }, { "q": -1, "r": 0 }, { "q": -1, "r": -1 }, { "q": 0, "r": -2 }] }
+        ]
+      },
+      {
+        "id": "17",
+        "name": "17: BobH 4W (442/55) 3*",
+        "radius": 2,
+        "walls": [],
+        "goals": [
+          { "q": 2, "r": 0, "colorKey": "green", "endType": "any" },
+          { "q": -1, "r": -1, "colorKey": "yellow", "endType": "any" },
+          { "q": 2, "r": -1, "colorKey": "red", "endType": "any" },
+          { "q": -2, "r": 0, "colorKey": "blue", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1793367957085", "colorKey": "red", "body": [{ "q": -2, "r": 1 }, { "q": -1, "r": 1 }, { "q": 0, "r": 0 }] },
+          { "id": "w_1793367985411", "colorKey": "blue", "body": [{ "q": -2, "r": 2 }, { "q": -1, "r": 2 }, { "q": 0, "r": 2 }, { "q": 1, "r": 1 }] },
+          { "id": "w_1793367993792", "colorKey": "yellow", "body": [{ "q": 2, "r": 0 }, { "q": 1, "r": 0 }, { "q": 0, "r": 1 }] },
+          { "id": "w_1793368080604", "colorKey": "green", "body": [{ "q": -2, "r": 0 }, { "q": -1, "r": 0 }] },
+          { "id": "w_1793539488197", "colorKey": "purple", "body": [{ "q": 0, "r": -2 }, { "q": 0, "r": -1 }, { "q": 1, "r": -1 }, { "q": 2, "r": -2 }] }
+        ]
+      },
+      {
+        "id": "12",
+        "name": "12: Mismatch (1K/20) 3*",
         "radius": 2,
         "walls": [
           { "q": -1, "r": 0 }, { "q": -2, "r": 1 }, { "q": 1, "r": -2 }, { "q": 2, "r": -2 }, { "q": 0, "r": -2 }, { "q": -2, "r": 0 }
@@ -525,8 +577,8 @@
         ]
       },
       {
-        "id": "A2",
-        "name": "Eye-spy (634/16) 2*",
+        "id": "10",
+        "name": "10: Eye-spy (634/16) 2*",
         "radius": 2,
         "walls": [
           { "q": 0, "r": -2 }, { "q": 2, "r": -2 }, { "q": 1, "r": -2 }
@@ -541,7 +593,7 @@
         ]
       },
       {
-        "id": "A3",
+        "id": "spare",
         "name": "Switch (1.2K/40) 2*",
         "radius": 2,
         "walls": [
@@ -559,7 +611,7 @@
         ]
       },
       {
-        "id": "A4",
+        "id": "spare",
         "name": "Line-dance (783/37) 2*",
         "radius": 2,
         "walls": [
@@ -577,8 +629,46 @@
         ]
       },
       {
-        "id": "E1",
-        "name": "Trio (297/44) 1*",
+        "id": "spare",
+        "name": "Conga (3.9K/36) 3*",
+        "radius": 2,
+        "walls": [
+          { "q": 0, "r": -2 }, { "q": 1, "r": -2 }, { "q": 2, "r": -2 }
+        ],
+        "goals": [
+          { "q": -2, "r": 0, "colorKey": "blue", "endType": "any" },
+          { "q": -1, "r": 0, "colorKey": "blue", "endType": "any" },
+          { "q": 0, "r": 0, "colorKey": "blue", "endType": "any" },
+          { "q": 1, "r": 0, "colorKey": "blue", "endType": "any" },
+          { "q": 2, "r": 0, "colorKey": "blue", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1793373518087", "colorKey": "blue", "body": [{ "q": -2, "r": 0 }, { "q": -1, "r": -1 }, { "q": 0, "r": -1 }] },
+          { "id": "w_1793373539181", "colorKey": "blue", "body": [{ "q": -1, "r": 1 }, { "q": 0, "r": 0 }, { "q": 1, "r": 0 }, { "q": 2, "r": -1 }] },
+          { "id": "w_1793373894241", "colorKey": "blue", "body": [{ "q": 1, "r": 1 }, { "q": 0, "r": 1 }, { "q": -1, "r": 2 }, { "q": -2, "r": 2 }, { "q": -2, "r": 1 }] }
+        ]
+      },
+      {
+        "id": "spare",
+        "name": "Over-extended (1.9K/24) 2*",
+        "radius": 2,
+        "walls": [
+
+        ],
+        "goals": [
+          { "q": -1, "r": -1, "colorKey": "blue", "endType": "any" },
+          { "q": 0, "r": -1, "colorKey": "blue", "endType": "any" },
+          { "q": -1, "r": 1, "colorKey": "blue", "endType": "any" },
+          { "q": 0, "r": 1, "colorKey": "blue", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1793547885488", "colorKey": "blue", "body": [{ "q": -1, "r": 1 }, { "q": 0, "r": 0 }, { "q": 1, "r": -1 }, { "q": 1, "r": -2 }, { "q": 0, "r": -2 }, { "q": -1, "r": -1 }] },
+          { "id": "w_1793547890326", "colorKey": "blue", "body": [{ "q": 1, "r": 1 }, { "q": 0, "r": 1 }, { "q": -1, "r": 2 }, { "q": -2, "r": 2 }, { "q": -2, "r": 1 }, { "q": -1, "r": 0 }, { "q": 0, "r": -1 }] }
+        ]
+      },
+      {
+        "id": "13",
+        "name": "13: Trio (297/44) 1*",
         "radius": 2,
         "walls": [
           { "q": 2, "r": -1 }, { "q": 0, "r": 2 }, { "q": 1, "r": 0 }, { "q": -1, "r": 1 }, { "q": 1, "r": -2 }, { "q": -2, "r": 0 }
@@ -595,8 +685,8 @@
         ]
       },
       {
-        "id": "E2",
-        "name": "Pinwheel (1.8K/64) 2*",
+        "id": "19",
+        "name": "19: Pinwheel (1.8K/64) 2*",
         "radius": 2,
         "walls": [
           { "q": 1, "r": 0 }, { "q": -1, "r": 1 }
@@ -613,7 +703,41 @@
         ]
       },
       {
-        "id": "S1",
+        "id": "spare",
+        "name": "Stacked (6.3K/48) 3*",
+        "radius": 2,
+        "walls": [],
+        "goals": [
+          { "q": 2, "r": 0, "colorKey": "blue", "endType": "any" },
+          { "q": 1, "r": 1, "colorKey": "green", "endType": "any" },
+          { "q": 0, "r": 2, "colorKey": "red", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1793370531946", "colorKey": "green", "body": [{ "q": 2, "r": -1 }, { "q": 1, "r": -1 }, { "q": 0, "r": -1 }, { "q": -1, "r": -1 }, { "q": -2, "r": 0 }] },
+          { "id": "w_1793370542037", "colorKey": "blue", "body": [{ "q": 2, "r": 0 }, { "q": 1, "r": 0 }, { "q": 0, "r": 0 }, { "q": -1, "r": 0 }, { "q": -2, "r": 1 }, { "q": -2, "r": 2 }, { "q": -1, "r": 2 }] },
+          { "id": "w_1793370626151", "colorKey": "red", "body": [{ "q": 2, "r": -2 }, { "q": 1, "r": -2 }, { "q": 0, "r": -2 }] }
+        ]
+      },
+      {
+        "id": "15",
+        "name": "15: Tango (2.9K/46) 3*",
+        "radius": 2,
+        "walls": [
+          { "q": 0, "r": 1 }
+        ],
+        "goals": [
+          { "q": 1, "r": 0, "colorKey": "blue", "endType": "any" },
+          { "q": -2, "r": 1, "colorKey": "blue", "endType": "any" },
+          { "q": -1, "r": 1, "colorKey": "red", "endType": "any" },
+          { "q": 2, "r": 0, "colorKey": "red", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1793371697611", "colorKey": "blue", "body": [{ "q": 2, "r": 0 }, { "q": 2, "r": -1 }, { "q": 1, "r": -1 }, { "q": 0, "r": -1 }, { "q": -1, "r": 0 }, { "q": -1, "r": 1 }] },
+          { "id": "w_1793371711088", "colorKey": "red", "body": [{ "q": -2, "r": 1 }, { "q": -2, "r": 2 }, { "q": -1, "r": 2 }, { "q": 0, "r": 2 }, { "q": 1, "r": 1 }, { "q": 1, "r": 0 }] }
+        ]
+      },
+      {
+        "id": "spare",
         "name": "Synchronized (7.8K/16) 1*",
         "radius": 2,
         "walls": [
@@ -637,7 +761,7 @@
         ]
       },
       {
-        "id": "S2",
+        "id": "spare",
         "name": "Hex (1.6K/23) 3*",
         "radius": 2,
         "walls": [
@@ -658,8 +782,8 @@
         ]
       },
       {
-        "id": "S3",
-        "name": "Maypole (8.6K/51) 3*",
+        "id": "16",
+        "name": "16: Maypole (8.6K/51) 3*",
         "radius": 2,
         "walls": [
           { "q": -1, "r": 2 }, { "q": 1, "r": -2 }, { "q": 0, "r": 0 }
@@ -678,8 +802,8 @@
         ]
       },
       {
-        "id": "S4",
-        "name": "SNAYSF (6.5K/18) 3*",
+        "id": "spare",
+        "name": "SNAYSF (6.5K/18) 2*",
         "radius": 2,
         "walls": [
           { "q": -1, "r": 1 }, { "q": 0, "r": 1 }
@@ -698,8 +822,49 @@
         ]
       },
       {
-        "id": "Z1",
-        "name": "BobH 2011 (1.8K/130) 3*",
+        "id": "14",
+        "name": "14: SNAYSF V2 (514/23) 3*",
+        "radius": 2,
+        "walls": [
+          { "q": 0, "r": 1 }, { "q": 0, "r": -1 }, { "q": 2, "r": -2 }, { "q": -2, "r": 2 }
+        ],
+        "goals": [
+          { "q": -2, "r": 0, "colorKey": "blue", "endType": "any" },
+          { "q": 2, "r": 0, "colorKey": "blue", "endType": "any" },
+          { "q": 2, "r": -1, "colorKey": "blue", "endType": "any" },
+          { "q": -2, "r": 1, "colorKey": "blue", "endType": "any" },
+          { "q": 0, "r": 2, "colorKey": "blue", "endType": "any" },
+          { "q": 1, "r": -2, "colorKey": "blue", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1791901620891", "colorKey": "blue", "body": [{ "q": -1, "r": -1 }, { "q": -1, "r": 0 }, { "q": 0, "r": 0 }, { "q": 1, "r": 0 }, { "q": 1, "r": 1 }] },
+          { "id": "w_1791901682010", "colorKey": "blue", "body": [{ "q": 1, "r": -2 }, { "q": 1, "r": -1 }, { "q": 2, "r": -1 }] },
+          { "id": "w_1791901684102", "colorKey": "blue", "body": [{ "q": -2, "r": 1 }, { "q": -1, "r": 1 }, { "q": -1, "r": 2 }, { "q": 0, "r": 2 }] }
+        ]
+      },
+      {
+        "id": "18",
+        "name": "18: Mix-Up  (2.8K/56) 3*",
+        "radius": 2,
+        "walls": [
+          { "q": -1, "r": 2 }, { "q": 2, "r": 0 }, { "q": 1, "r": 1 }, { "q": -2, "r": 2 }, { "q": 0, "r": 2 }
+        ],
+        "goals": [
+          { "q": 0, "r": -2, "colorKey": "blue", "endType": "any" },
+          { "q": -2, "r": 0, "colorKey": "green", "endType": "any" },
+          { "q": -1, "r": -1, "colorKey": "yellow", "endType": "any" },
+          { "q": -2, "r": 1, "colorKey": "red", "endType": "any" }
+        ],
+        "wriggles": [
+          { "id": "w_1791731486254", "colorKey": "green", "body": [{ "q": -2, "r": 1 }, { "q": -1, "r": 1 }, { "q": 0, "r": 1 }] },
+          { "id": "w_1791731506402", "colorKey": "red", "body": [{ "q": -2, "r": 0 }, { "q": -1, "r": 0 }, { "q": 0, "r": 0 }] },
+          { "id": "w_1791731915130", "colorKey": "yellow", "body": [{ "q": 0, "r": -2 }, { "q": 1, "r": -2 }, { "q": 2, "r": -2 }] },
+          { "id": "w_1791732235112", "colorKey": "blue", "body": [{ "q": -1, "r": -1 }, { "q": 0, "r": -1 }, { "q": 1, "r": -1 }] }
+        ]
+      },
+      {
+        "id": "20",
+        "name": "20: BobH 2011 (1.8K/130) 3*",
         "radius": 2,
         "walls": [
           { "q": 2, "r": -2 }, { "q": -1, "r": 1 }, { "q": -2, "r": 2 }
