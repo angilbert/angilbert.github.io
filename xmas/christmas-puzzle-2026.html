@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Puzzle 2026</title>
+    <!-- Tailwind CSS for layout and UI controls -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display for festive headings, Inter for crisp grid letters -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Font Assignments */
+        .font-festive {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        .font-grid {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Subtle parchment & snow background pattern */
+        body {
+            background-color: #FAF6EE;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 80%, rgba(139, 30, 36, 0.06) 0%, transparent 30%),
+                radial-gradient(#D8CEBE 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px;
+            color: #163A28;
+        }
+
+        /* Decorative Corner Filigree & Card Shadow */
+        .puzzle-sheet {
+            background: linear-gradient(180deg, #FFFDF9 0%, #FAF5EB 100%);
+            box-shadow: 0 20px 50px rgba(22, 58, 40, 0.12), 0 4px 12px rgba(22, 58, 40, 0.06);
+            border: 2px solid #D4AF37;
+            position: relative;
+        }
+
+        .puzzle-sheet::before {
+            content: "";
+            position: absolute;
+            inset: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        /* 10x10 Circular Ornament Network Container */
+        .puzzle-board-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 540px;
+            aspect-ratio: 1 / 1;
+            margin: 0 auto;
+        }
+
+        /* Subtle festive circular ornament silhouette behind the node network */
+        .ornament-backdrop {
+            position: absolute;
+            inset: -2.2%;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 42%, rgba(255, 253, 249, 0.96) 0%, rgba(250, 244, 232, 0.85) 75%, rgba(212, 175, 55, 0.12) 100%);
+            border: 2px dashed rgba(212, 175, 55, 0.55);
+            box-shadow: inset 0 0 36px rgba(22, 58, 40, 0.05);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* SVG layer for green orthogonal connecting lines */
+        .connections-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: visible;
+        }
+
+        .connection-line {
+            stroke: #1B5E3A;
+            stroke-width: 0.72;
+            stroke-linecap: round;
+            transition: stroke 0.15s ease, stroke-width 0.15s ease, opacity 0.15s ease;
+        }
+
+        /* Interactive link hit-targets when Edit Links mode is active */
+        .link-hit-target {
+            stroke: transparent;
+            stroke-width: 3.4;
+            stroke-linecap: round;
+            cursor: pointer;
+            pointer-events: none;
+        }
+
+        .edit-links-active .link-hit-target {
+            pointer-events: stroke;
+        }
+
+        .edit-links-active .link-hit-target:hover + .connection-line,
+        .edit-links-active .link-pair:hover .connection-line {
+            stroke: #D4AF37;
+            stroke-width: 1.05;
+        }
+
+        .link-line-inactive {
+            opacity: 0;
+        }
+
+        .edit-links-active .link-line-inactive {
+            stroke: #1B5E3A;
+            stroke-dasharray: 0.9 1.1;
+            stroke-width: 0.45;
+            opacity: 0.32;
+        }
+
+        /* 10x10 Node Grid Overlay */
+        .puzzle-grid {
+            position: relative;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: repeat(10, minmax(0, 1fr));
+            grid-template-rows: repeat(10, minmax(0, 1fr));
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Individual Grid Slot */
+        .grid-slot {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Circular Node Styling */
+        .node-circle {
+            width: 74%;
+            height: 74%;
+            border-radius: 9999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: clamp(0.95rem, 3.2vw, 1.4rem);
+            letter-spacing: 0.01em;
+            user-select: none;
+            transition: transform 0.14s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+            position: relative;
+        }
+
+        .node-red {
+            background-color: #FFFDFB;
+            border: 2.5px solid #B2222B;
+            color: #9E1B24;
+            box-shadow: 0 2px 6px rgba(139, 30, 36, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .node-black {
+            background-color: #FFFDFB;
+            border: 2.5px solid #1B5E3A;
+            color: #14472C;
+            box-shadow: 0 2px 6px rgba(139, 30, 36, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .node-green {
+            background-color: #F4FBF7;
+            border: 2.5px solid #1B5E3A;
+            color: #14472C;
+            box-shadow: 0 2px 6px rgba(22, 58, 40, 0.14), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        /* Subtle soft tint on inner blank circles so they feel ready to fill */
+        .node-blank {
+            background-color: #FFF7F7;
+            border-width: 2.5px;
+            cursor: text;
+        }
+
+        .node-blank:hover {
+            background-color: #FFECEC;
+            transform: scale(1.06);
+        }
+
+        .node-blank:focus-within {
+            background-color: #FFF9E6;
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.32);
+            transform: scale(1.08);
+            z-index: 5;
+        }
+
+        /* Brief celebratory pulse when all 24 words are solved */
+        @keyframes solvedPulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.65);
+            }
+            50% {
+                transform: scale(1.12);
+                box-shadow: 0 0 0 8px rgba(212, 175, 55, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 2px 6px rgba(22, 58, 40, 0.14);
+            }
+        }
+
+        .node-solved-pulse {
+            animation: solvedPulse 0.75s ease-out;
+            background-color: #E6F6EC !important;
+            border-color: #15803D !important;
+        }
+
+        .node-red-solved-pulse {
+            animation: solvedPulse 0.75s ease-out;
+            background-color: #FDECEC !important;
+            border-color: #B2222B !important;
+        }
+
+        .cell-input {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background: transparent;
+            border: none;
+            text-align: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: clamp(0.95rem, 3.2vw, 1.4rem);
+            color: #1B5E3A;
+            text-transform: uppercase;
+            caret-color: #D4AF37;
+            padding: 0;
+        }
+
+        .cell-input:focus {
+            outline: none;
+        }
+
+        /* Toast notification for clipboard feedback */
+        .toast-banner {
+            transition: opacity 0.25s ease, transform 0.25s ease;
+        }
+
+        /* Print Stylesheet for crisp, single-page printing */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0.25in;
+            }
+
+            body {
+                background: #FFFFFF !important;
+                background-image: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .puzzle-sheet {
+                box-shadow: none !important;
+                border: 2px solid #D4AF37 !important;
+                background: #FFFFFF !important;
+                max-width: 75% !important;
+                width: 100% !important;
+                padding: 1.5rem !important;
+                margin: 0 auto !important;
+                page-break-inside: avoid;
+            }
+
+            .puzzle-board-wrapper {
+                max-width: 490px !important;
+            }
+
+            .ornament-backdrop {
+                background: #FFFFFF !important;
+                box-shadow: none !important;
+            }
+
+            .node-circle,
+            .node-red,
+            .node-green,
+            .node-blank {
+                background-color: #FFFFFF !important;
+                box-shadow: none !important;
+            }
+
+            .link-line-inactive {
+                display: none !important;
+            }
+
+            .cell-input {
+                color: transparent !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-6 px-4 sm:px-6">
+
+    <!-- Main Printable Puzzle Sheet -->
+    <main class="puzzle-sheet w-full max-w-2xl rounded-3xl p-6 sm:p-10 text-center">
+
+        <!-- Puzzle Title and Description -->
+        <div class="mb-2">
+            <h1 class="font-festive text-3xl sm:text-4xl font-extrabold text-[#9E1B24]">
+                Christmas Puzzle 2026
+            </h1>
+            <p class="text-xs sm:text-sm text-[#163A28]/75 mt-1 max-w-xl mx-auto">
+                24 christmassy words are hidden in the grid below. 
+                Each word starts at an outer red letter and forms a connected chain 
+                terminating at an inner red letter. 
+                Inner letters may be used multiple times.
+                Fill in all the missing green letters to discover all 24 words. 
+            </p>
+            <p>&nbsp;</p>
+        </div>
+        <!-- Puzzle area -->
+        <div id="boardWrapper" class="puzzle-board-wrapper font-grid">
+            <!-- Circular Outline Backdrop -->
+            <div class="ornament-backdrop" aria-hidden="true"></div>
+            <!-- Vector SVG Layer for Green Orthogonal Connecting Lines -->
+            <svg id="connectionsSvg" class="connections-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+            <!-- 10x10 Circular Nodes Overlay -->
+            <div id="puzzleGrid" class="puzzle-grid" role="grid" aria-label="10 by 10 Christmas Bauble Circle Network"></div>
+        </div>
+
+        <!-- Automatic Congratulations Banner (shown only on 100% completion) -->
+        <div
+            id="congratsBanner"
+            role="status"
+            aria-live="polite"
+            class="no-print mt-5 mx-auto max-w-md px-5 py-3 rounded-2xl bg-[#E6F6EC] border border-[#15803D]/30 text-[#14532D] text-xs sm:text-sm font-semibold shadow-sm hidden transition-all duration-300"
+        >
+            🎄 Solved - Congratulations! 🎄 
+        </div>
+
+        <div>
+            <p>&nbsp;</p>
+            <p class="text-xs sm:text-sm text-[#163A28]/75 mt-1 max-w-md mx-auto">
+            &copy; andrea@clickmazes.com 2026 
+            </p>
+        </div>
+    </main>
+
+    <script>
+        /*
+         * New 10x10 Puzzle Grid:
+         * - '.' = empty corner slot
+         * - '?' = blank green circle to be filled by player
+         * - Letter = fixed outer starting red letter or inner terminating red letter
+         */
+        const GRID_DATA = [
+            ['.', '.', 'M', 'B', 'S', 'C', 'J', 'W', '.', '.'],
+            ['.', '?', '?', '?', '?', '?', '?', '?', '?', '.'],
+            ['T', 'I', '?', '?', 'H', 'R', '?', '?', 'H', 'C'],
+            ['M', '?', '?', '?', 'L', '?', 'E', 'S', '?', 'J'],
+            ['S', 'L', '?', '?', '?', '?', '?', 'H', 'Y', 'M'],
+            ['A', '?', 'G', '?', 'H', '?', '?', 'R', '?', 'C'],
+            ['K', '?', 'S', 'S', 'T', 'M', '?', '?', '?', 'M'],
+            ['A', '?', '?', 'E', '?', 'E', '?', '?', '?', 'Y'],
+            ['.', '?', '?', '?', '?', '?', '?', 'E', '?', '.'],
+            ['.', '.', 'P', 'E', 'E', 'T', 'D', 'P', '.', '.']
+        ];
+
+        /*
+         * Complete solved 10x10 letter grid for automatic verification
+         */
+        const SOLUTION_DATA = [
+            ['.', '.', 'M', 'B', 'S', 'C', 'J', 'W', '.', '.'],
+            ['.', 'G', 'A', 'E', 'T', 'A', 'E', 'R', 'C', '.'],
+            ['T', 'I', 'N', 'T', 'H', 'R', 'S', 'U', 'H', 'C'],
+            ['M', 'I', 'S', 'T', 'L', 'O', 'E', 'S', 'O', 'J'],
+            ['S', 'L', 'E', 'I', 'E', 'T', 'P', 'H', 'Y', 'M'],
+            ['A', 'N', 'G', 'G', 'H', 'E', 'E', 'R', 'R', 'C'],
+            ['K', 'I', 'S', 'S', 'T', 'M', 'B', 'N', 'A', 'M'],
+            ['A', 'D', 'V', 'E', 'N', 'E', 'C', 'A', 'U', 'Y'],
+            ['.', 'D', 'U', 'V', 'L', 'R', 'E', 'E', 'L', '.'],
+            ['.', '.', 'P', 'E', 'E', 'T', 'D', 'P', '.', '.']
+        ];
+
+        /*
+         * Orthogonal connection segments ('R' = right, 'D' = down, '+' = both)
+         * linking all 24 word chains across the 10x10 network
+         */
+        const CONNECTIONS = [
+            ['.', '.', 'D', 'D', 'D', 'D', 'D', 'D', '.', '.'],
+            ['.', '+', 'R', 'D', '+', '+', '+', '+', 'D', '.'],
+            ['R', 'R', 'D', 'R', 'D', 'D', 'R', '+', 'R', '.'],
+            ['R', 'R', '+', 'R', '+', '+', '+', 'R', 'R', '.'],
+            ['R', 'R', '+', 'D', '+', '.', 'R', 'D', '+', '.'],
+            ['R', '+', '+', 'R', '+', 'D', '+', 'R', '+', '.'],
+            ['R', 'D', '.', 'D', 'D', '+', 'R', 'R', '+', '.'],
+            ['R', '+', '+', '+', 'R', 'R', '+', 'D', '+', '.'],
+            ['.', 'R', 'D', '+', 'D', '+', '+', '+', '.', '.'],
+            ['.', '.', '.', '.', '.', '.', '.', '.', '.', '.']
+        ];
+
+        const boardWrapper = document.getElementById('boardWrapper');
+        const connectionsSvg = document.getElementById('connectionsSvg');
+        const gridContainer = document.getElementById('puzzleGrid');
+        const congratsBanner = document.getElementById('congratsBanner');
+
+        let isEditLinksMode = false;
+        let hasCelebratedCompletion = false;
+
+        /**
+         * Determines whether a cell is "outer" or "inner"
+         * Outer cells are those on the grid edge (row 0, row 9, col 0, col 9)
+         */
+        function isOuterBoundaryCell(r, c) {
+            if (GRID_DATA[r][c] === '.') return false;
+            if (r === 0 || r === 9 || c === 0 || c === 9) return true;
+            return false;
+        }
+
+        /**
+         * Helper to check if a connection exists from (r, c) in direction 'R' or 'D'
+         */
+        function hasConnection(r, c, dir) {
+            const code = CONNECTIONS[r]?.[c] || '.';
+            return code === '+' || code === dir;
+        }
+
+        /**
+         * Toggles a connection ('R' or 'D') at (r, c) in the CONNECTIONS matrix
+         */
+        function toggleConnection(r, c, dir) {
+            const current = CONNECTIONS[r][c] || '.';
+            let hasR = current === '+' || current === 'R';
+            let hasD = current === '+' || current === 'D';
+
+            if (dir === 'R') hasR = !hasR;
+            if (dir === 'D') hasD = !hasD;
+
+            if (hasR && hasD) CONNECTIONS[r][c] = '+';
+            else if (hasR) CONNECTIONS[r][c] = 'R';
+            else if (hasD) CONNECTIONS[r][c] = 'D';
+            else CONNECTIONS[r][c] = '.';
+
+            renderConnections();
+        }
+
+        /**
+         * Renders all SVG green orthogonal lines connecting adjacent active circles
+         */
+        function renderConnections() {
+            const svgNS = 'http://www.w3.org/2000/svg';
+            connectionsSvg.innerHTML = '';
+
+            for (let r = 0; r < 10; r++) {
+                for (let c = 0; c < 10; c++) {
+                    if (GRID_DATA[r][c] === '.') continue;
+
+                    const x1 = c * 10 + 5;
+                    const y1 = r * 10 + 5;
+
+                    if (c < 9 && GRID_DATA[r][c + 1] !== '.') {
+                        const x2 = (c + 1) * 10 + 5;
+                        const active = hasConnection(r, c, 'R');
+                        createLinkSegment(svgNS, x1, y1, x2, y1, active, () => toggleConnection(r, c, 'R'));
+                    }
+
+                    if (r < 9 && GRID_DATA[r + 1][c] !== '.') {
+                        const y2 = (r + 1) * 10 + 5;
+                        const active = hasConnection(r, c, 'D');
+                        createLinkSegment(svgNS, x1, y1, x1, y2, active, () => toggleConnection(r, c, 'D'));
+                    }
+                }
+            }
+        }
+
+        /**
+         * Creates an SVG line pair (invisible wide hit target for editing + crisp green line)
+         */
+        function createLinkSegment(svgNS, x1, y1, x2, y2, isActive, onToggle) {
+            const group = document.createElementNS(svgNS, 'g');
+            group.setAttribute('class', 'link-pair');
+
+            const hitLine = document.createElementNS(svgNS, 'line');
+            hitLine.setAttribute('x1', x1);
+            hitLine.setAttribute('y1', y1);
+            hitLine.setAttribute('x2', x2);
+            hitLine.setAttribute('y2', y2);
+            hitLine.setAttribute('class', 'link-hit-target');
+            hitLine.addEventListener('click', (e) => {
+                if (!isEditLinksMode) return;
+                e.stopPropagation();
+                onToggle();
+            });
+
+            const visibleLine = document.createElementNS(svgNS, 'line');
+            visibleLine.setAttribute('x1', x1);
+            visibleLine.setAttribute('y1', y1);
+            visibleLine.setAttribute('x2', x2);
+            visibleLine.setAttribute('y2', y2);
+            visibleLine.setAttribute(
+                'class',
+                isActive ? 'connection-line' : 'connection-line link-line-inactive'
+            );
+
+            group.appendChild(hitLine);
+            group.appendChild(visibleLine);
+            connectionsSvg.appendChild(group);
+        }
+
+        /**
+         * Renders the 10x10 circular nodes
+         */
+        function renderNodes() {
+            gridContainer.innerHTML = '';
+
+            GRID_DATA.forEach((row, rowIndex) => {
+                row.forEach((cellValue, colIndex) => {
+                    const slotDiv = document.createElement('div');
+                    slotDiv.className = 'grid-slot';
+                    slotDiv.setAttribute('role', 'gridcell');
+
+                    if (cellValue === '.') {
+                        slotDiv.setAttribute('aria-hidden', 'true');
+                        gridContainer.appendChild(slotDiv);
+                        return;
+                    }
+
+                    const circleDiv = document.createElement('div');
+                    const isOuter = isOuterBoundaryCell(rowIndex, colIndex);
+                    const isBlank = cellValue === '?';
+
+                    if (isOuter) {
+                        circleDiv.className = 'node-circle node-red';
+                    } else if (isBlank) {
+                        circleDiv.className = 'node-circle node-green';
+                    } else {
+                        circleDiv.className = 'node-circle node-red';
+                    }
+
+                    if (isBlank) {
+                        circleDiv.classList.add('node-blank');
+                        slotDiv.setAttribute('aria-label', `Blank circle row ${rowIndex + 1} column ${colIndex + 1}`);
+
+                        const input = document.createElement('input');
+                        input.type = 'text';
+                        input.maxLength = 1;
+                        input.className = 'cell-input';
+                        input.setAttribute('aria-label', `Enter letter for row ${rowIndex + 1}, column ${colIndex + 1}`);
+                        input.dataset.row = rowIndex;
+                        input.dataset.col = colIndex;
+
+                        input.addEventListener('input', (e) => {
+                            const val = e.target.value.replace(/[^a-zA-Z]/g, '').toUpperCase();
+                            e.target.value = val;
+                            evaluateCompletion();
+                        });
+
+                        input.addEventListener('keydown', (e) => {
+                            if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+                                e.preventDefault();
+                                moveFocus(rowIndex, colIndex, e.key);
+                            }
+                        });
+
+                        circleDiv.appendChild(input);
+                    } else {
+                        circleDiv.textContent = cellValue;
+                        slotDiv.setAttribute(
+                            'aria-label',
+                            `${isOuter ? 'Outer' : 'Inner'} letter ${cellValue}`
+                        );
+                    }
+
+                    slotDiv.appendChild(circleDiv);
+                    gridContainer.appendChild(slotDiv);
+                });
+            });
+        }
+
+        /**
+         * Moves keyboard focus to the nearest blank circle in the arrow key's direction
+         */
+        function moveFocus(startRow, startCol, direction) {
+            const deltas = {
+                ArrowUp: [-1, 0],
+                ArrowDown: [1, 0],
+                ArrowLeft: [0, -1],
+                ArrowRight: [0, 1]
+            };
+            const [dRow, dCol] = deltas[direction];
+            let r = startRow + dRow;
+            let c = startCol + dCol;
+
+            while (r >= 0 && r < 10 && c >= 0 && c < 10) {
+                const targetInput = gridContainer.querySelector(`input[data-row="${r}"][data-col="${c}"]`);
+                if (targetInput) {
+                    targetInput.focus();
+                    targetInput.select();
+                    return;
+                }
+                r += dRow;
+                c += dCol;
+            }
+        }
+
+        /**
+         * Verifies all user-entered letters against SOLUTION_DATA and highlights results
+         */
+        function checkSolution() {
+            if (typeof SOLUTION_DATA === 'undefined' || !statusMessage) return;
+
+            const inputs = gridContainer.querySelectorAll('input.cell-input');
+            let totalCount = inputs.length;
+            let filledCount = 0;
+            let correctCount = 0;
+            let incorrectCount = 0;
+
+            inputs.forEach((input) => {
+                const r = Number(input.dataset.row);
+                const c = Number(input.dataset.col);
+                const circleDiv = input.parentElement;
+                const userVal = input.value.trim().toUpperCase();
+                const expectedVal = SOLUTION_DATA[r][c];
+
+                circleDiv.classList.remove('node-correct', 'node-incorrect');
+
+                if (!userVal) {
+                    return;
+                }
+
+                filledCount++;
+                if (userVal === expectedVal) {
+                    correctCount++;
+                    circleDiv.classList.add('node-correct');
+                } else {
+                    incorrectCount++;
+                    circleDiv.classList.add('node-incorrect');
+                }
+            });
+
+            statusMessage.classList.remove('hidden', 'bg-[#E6F6EC]', 'text-[#15803D]', 'bg-[#FEE2E2]', 'text-[#9E1B24]', 'bg-[#FFF9E6]', 'text-[#92400E]');
+
+            if (correctCount === totalCount) {
+                statusMessage.textContent = '🎄 Congratulations! All 44 missing letters and 24 Christmas words are 100% correct!';
+                statusMessage.classList.add('bg-[#E6F6EC]', 'text-[#15803D]');
+            } else if (incorrectCount > 0) {
+                statusMessage.textContent = `${correctCount} of ${totalCount} correct — ${incorrectCount} letter${incorrectCount === 1 ? '' : 's'} highlighted in red need${incorrectCount === 1 ? 's' : ''} another look.`;
+                statusMessage.classList.add('bg-[#FEE2E2]', 'text-[#9E1B24]');
+            } else {
+                const remaining = totalCount - filledCount;
+                statusMessage.textContent = `Looking great so far! ${correctCount} of ${totalCount} correct (${remaining} circle${remaining === 1 ? '' : 's'} left to fill).`;
+                statusMessage.classList.add('bg-[#FFF9E6]', 'text-[#92400E]');
+            }
+        }
+
+        /**
+         * Silently checks whether every missing circle matches SOLUTION_DATA,
+         * triggering a brief celebratory pulse and congratulations message when 100% solved.
+         */
+        function evaluateCompletion() {
+            const inputs = gridContainer.querySelectorAll('input.cell-input');
+            if (!inputs.length) return;
+
+            let allFilledAndCorrect = true;
+
+            inputs.forEach((input) => {
+                const r = Number(input.dataset.row);
+                const c = Number(input.dataset.col);
+                const userVal = input.value.trim().toUpperCase();
+                const expectedVal = SOLUTION_DATA[r][c];
+
+                if (!userVal || userVal !== expectedVal) {
+                    allFilledAndCorrect = false;
+                }
+            });
+
+            if (allFilledAndCorrect) {
+                if (congratsBanner) {
+                    congratsBanner.classList.remove('hidden');
+                }
+                if (!hasCelebratedCompletion) {
+                    hasCelebratedCompletion = true;
+                    const allRedCircles = Array.from(gridContainer.querySelectorAll('.node-circle.node-red'));
+                    allRedCircles.forEach((circleDiv, idx) => {
+                        circleDiv.classList.remove('node-red-solved-pulse');
+                        void circleDiv.offsetWidth;
+                        setTimeout(() => {
+                            circleDiv.classList.add('node-red-solved-pulse');
+                        }, idx * 10);
+                    });
+                    inputs.forEach((input, idx) => {
+                        const circleDiv = input.parentElement;
+                        circleDiv.classList.remove('node-solved-pulse');
+                        void circleDiv.offsetWidth;
+                        setTimeout(() => {
+                            circleDiv.classList.add('node-solved-pulse');
+                        }, idx * 14);
+                    });
+                }
+            } else {
+                hasCelebratedCompletion = false;
+                if (congratsBanner) {
+                    congratsBanner.classList.add('hidden');
+                }
+                inputs.forEach((input) => {
+                    input.parentElement.classList.remove('node-solved-pulse');
+                });
+                gridContainer.querySelectorAll('.node-circle.node-red').forEach((circleDiv) => {
+                    circleDiv.classList.remove('node-red-solved-pulse');
+                });
+            }
+        }
+
+        // Initialize network on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderConnections();
+            renderNodes();
+        });
+    </script>
+</body>
+</html>
