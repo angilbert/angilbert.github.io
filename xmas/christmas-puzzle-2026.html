@@ -300,6 +300,20 @@
             .cell-input {
                 color: transparent !important;
             }
+
+            /* Print-only QR code in the bottom right corner of the puzzle sheet */
+            .print-qr-badge {
+                display: block !important;
+                position: absolute;
+                bottom: 14px;
+                right: 14px;
+                width: 80px;
+                height: 80px;
+                background: #FFFFFF;
+                padding: 3px;
+                border-radius: 6px;
+                z-index: 10;
+            }
         }
     </style>
 </head>
@@ -344,10 +358,20 @@
 
         <div>
             <p>&nbsp;</p>
+            <p>&nbsp;</p>
+        </div>
+        <div>
             <p class="text-xs sm:text-sm text-[#163A28]/75 mt-1 max-w-md mx-auto">
-            &copy; andrea@clickmazes.com 2026 
+                andrea@clickmazes.com
             </p>
         </div>
+
+        <!-- Print-Only QR Code (bottom-right corner of sheet) -->
+        <img
+            src="3rh4kk9b-qr.png"
+            alt="Puzzle QR Code"
+            class="print-qr-badge hidden"
+        />
     </main>
 
     <script>
